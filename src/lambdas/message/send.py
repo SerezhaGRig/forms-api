@@ -1,5 +1,6 @@
-import time
 import logging
+import time
+from typing import Any
 
 from src.dependencies import get_form_service, get_message_service
 from src.schemas.forms import FormTableSchema
@@ -11,7 +12,9 @@ logger.setLevel(logging.INFO)
 
 
 @validate_body(FormTableSchema)
-def handler(body: FormTableSchema, event, context):
+def handler(
+    body: FormTableSchema, event: dict[str, Any], context: Any
+) -> dict[str, Any]:
     # Log only the form id: form_fields can hold personal information.
     logger.info("received form %r", body.form_id)
     data = body.model_dump()

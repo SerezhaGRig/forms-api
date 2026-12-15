@@ -36,7 +36,8 @@ def test_handler_saves_an_item_dynamodb_accepts(clients):
     assert result["statusCode"] == 200
     item = clients.table.put_item.call_args.kwargs["Item"]
     # boto3 runs this same serializer on put_item; it raises TypeError on floats.
-    serialized = TypeSerializer().serialize(item)["M"]
+    serializer = TypeSerializer()
+    serialized = {name: serializer.serialize(value) for name, value in item.items()}
     assert serialized["form_id"] == {"S": "contact"}
     assert "S" in serialized["id"]
     assert "N" in serialized["createdAt"]

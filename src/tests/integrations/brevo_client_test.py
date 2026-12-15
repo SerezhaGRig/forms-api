@@ -5,8 +5,8 @@ from brevo.transactional_emails import (
     SendTransacEmailRequestToItem,
 )
 
-from src.integrations.brevo_client import BrevoClient
 from src.config import Settings
+from src.integrations.brevo_client import BrevoClient
 
 
 def test_send_passes_body_and_addresses_to_brevo():

@@ -1,10 +1,11 @@
-from src.config import Settings
 from brevo import Brevo
-
 from brevo.transactional_emails import (
     SendTransacEmailRequestSender,
     SendTransacEmailRequestToItem,
 )
+
+from src.config import Settings
+
 
 class BrevoClient:
     def __init__(self, client: Brevo, settings: Settings):

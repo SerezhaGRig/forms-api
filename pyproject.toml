@@ -24,9 +24,20 @@ package = false
 pythonpath = ["."]
 testpaths = ["src/tests"]
 
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pyright]
+include = ["src"]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+
 [dependency-groups]
 dev = [
     "boto3>=1.45.0",
     "boto3-stubs[dynamodb]>=1.44.23",
+    "pyright>=1.1.414",
     "pytest>=9.2.0",
+    "ruff>=0.17.7",
 ]

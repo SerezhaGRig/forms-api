@@ -1,7 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
@@ -11,7 +10,7 @@ class Settings(BaseSettings):
     dynamodb_table: str
 
 
-
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    # The values come from environment variables, which pyright cannot see.
+    return Settings()  # pyright: ignore[reportCallIssue]

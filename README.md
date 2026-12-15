@@ -45,7 +45,12 @@ You need [uv](https://docs.astral.sh/uv/) and Python 3.14 or later.
 ```bash
 uv sync
 uv run pytest
+uv run ruff check
+uv run ruff format --check
+uv run pyright
 ```
+
+To fix lint and formatting problems automatically, run `uv run ruff check --fix` and then `uv run ruff format`.
 
 The tests use mocks, so they need no AWS or Brevo credentials.
 
