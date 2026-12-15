@@ -12,18 +12,10 @@ class BrevoClient:
         self.sender_email = settings.sender_email
         self.client = client
 
-    def send(self, body):
+    def send(self, body: str):
         self.client.transactional_emails.send_transac_email(
-            subject="Hello from Brevo!",
+            subject="New form submission",
             html_content=body,
-            sender=SendTransacEmailRequestSender(
-                name="Alex from Brevo",
-                email=self.sender_email,
-            ),
-            to=[
-                SendTransacEmailRequestToItem(
-                    email=self.to_email,
-                    name="John Doe",
-                )
-            ],
+            sender=SendTransacEmailRequestSender(email=self.sender_email),
+            to=[SendTransacEmailRequestToItem(email=self.to_email)],
         )

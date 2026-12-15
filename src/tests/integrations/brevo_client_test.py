@@ -22,8 +22,8 @@ def test_send_passes_body_and_addresses_to_brevo():
     client.send("<p>hello</p>")
 
     brevo.transactional_emails.send_transac_email.assert_called_once_with(
-        subject="Hello from Brevo!",
+        subject="New form submission",
         html_content="<p>hello</p>",
-        sender=SendTransacEmailRequestSender(name="Alex from Brevo", email="from@example.com"),
-        to=[SendTransacEmailRequestToItem(email="to@example.com", name="John Doe")],
+        sender=SendTransacEmailRequestSender(email="from@example.com"),
+        to=[SendTransacEmailRequestToItem(email="to@example.com")],
     )

@@ -23,7 +23,9 @@ curl -X POST "https://<api-id>.execute-api.us-east-1.amazonaws.com/dev/v1/send" 
 | `400` | The request body is invalid. The response body is a JSON list of validation errors. |
 | `502` | Saving or sending failed. The form is saved before the email is sent, so it may already be stored. |
 
-The endpoint has no authentication.
+The endpoint has no authentication, and `200` and `400` responses can be read from any origin.
+
+Only the `form_id` is logged, because the submitted values can contain personal information.
 
 ## Stored data
 
@@ -101,7 +103,5 @@ The table is kept when the stack is removed. To deploy the same stage again afte
 
 ## Known limitations
 
-- The email body is the raw form object, but Brevo expects an HTML string. The subject and contact names are placeholders.
-- Decimal numbers in `form_fields`, such as `1.5`, cannot be saved. Send them as strings.
-- Responses have no CORS headers, so browser code on another origin cannot read them.
-- The full request, including the submitted values, is written to CloudWatch Logs.
+- If the email fails after the form is saved, the caller gets a `502`. Retrying stores a second copy.
+- `502` responses have no CORS headers, so browser code on another origin sees them as a network error.

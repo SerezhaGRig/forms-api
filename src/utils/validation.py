@@ -2,6 +2,8 @@ from functools import wraps
 
 from pydantic import BaseModel, ValidationError
 
+from src.utils.responses import response
+
 
 def validate_body[M: BaseModel](schema: type[M]):
     """Parse and validate an API Gateway event body against `schema`.
@@ -15,7 +17,7 @@ def validate_body[M: BaseModel](schema: type[M]):
             try:
                 body = schema.model_validate_json(event.get("body") or "")
             except ValidationError as e:
-                return {"statusCode": 400, "body": e.json(include_url=False)}
+                return response(400, e.json(include_url=False))
             return func(body, event, context)
         return wrapper
     return decorator

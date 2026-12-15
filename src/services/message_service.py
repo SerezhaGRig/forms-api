@@ -1,5 +1,6 @@
-from typing import Protocol
+from typing import Any, Protocol
 from src.config import Settings
+from src.utils.email import render_form_html
 
 class MessagingStrategy(Protocol):
     def send(self, body: str): ...
@@ -9,5 +10,5 @@ class MessageService():
         self.strategy = strategy
         self.settings = settings
     
-    def send(self,body: str):
-        self.strategy.send(body)
+    def send(self, form: dict[str, Any]):
+        self.strategy.send(render_form_html(form))
