@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from src.utils.email import render_form_html
 
 
@@ -26,3 +28,12 @@ def test_escapes_html_and_template_syntax_and_keeps_line_breaks():
     assert "<script>" not in html
     assert "{" not in html
     assert "<br>bye" in html
+
+
+def test_renders_decimals_as_plain_numbers():
+    fields = {"price": Decimal("1.1"), "nested": [Decimal("0.5")]}
+
+    html = render_form_html({"form_id": "order", "form_fields": fields})
+
+    assert "<strong>price:</strong> 1.1<" in html
+    assert "<strong>nested:</strong> [0.5]<" in html
