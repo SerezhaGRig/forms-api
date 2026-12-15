@@ -13,20 +13,15 @@ provider:
   environment:
     DYNAMODB_TABLE: ${self:service}-forms-${self:custom.currentStage}
     EMAIL_KEY: ${ssm:/${self:service}/email_key/${self:custom.currentStage}}
-    SENDER_EMAIL: ''
-    TO_EMAIL: ''
+    SENDER_EMAIL: ${ssm:/${self:service}/sender_email/${self:custom.currentStage}}
+    TO_EMAIL: ${ssm:/${self:service}/to_email/${self:custom.currentStage}}
 
   iam:
     role:
       statements:
         - Effect: Allow
           Action:
-            - dynamodb:Query
-            - dynamodb:Scan
-            - dynamodb:GetItem
             - dynamodb:PutItem
-            - dynamodb:UpdateItem
-            - dynamodb:DeleteItem
           Resource: "arn:aws:dynamodb:${aws:region}:*:table/${self:provider.environment.DYNAMODB_TABLE}"
 
 custom:

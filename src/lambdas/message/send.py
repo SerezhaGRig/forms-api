@@ -15,6 +15,6 @@ def handler(body: FormTableSchema, event, context):
     logger.info("event: %s", json.dumps(event))
     logger.info("context: %s", json.dumps(vars(context), default=str))
     data = body.model_dump()
-    get_form_service().save(data, timestamp=time.time())
+    get_form_service().save(data, timestamp=int(time.time()))
     get_message_service().send(data)
     return {"statusCode": 200, "body": "Success"}
